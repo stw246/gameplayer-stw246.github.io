@@ -1,4 +1,4 @@
-const projects = [
- {name:"街角茶摊",type:"模拟经营 / 网页精简版",cover:"",description:"天气转凉，跑团却要经过。今天该多备冰茶还是热茶？用七天经营检验你的判断。",links:[["在线试玩","games/tea/index.html"]]},
- // {name:"关卡名",type:"关卡白盒",cover:"levels/01/cover.jpg",description:"介绍路线与设计目标",links:[["查看设计","levels/01/design.pdf"],["演示视频","https://example.com"]]},
+const projects=[
+{type:"games",name:"街角茶摊",text:"休闲模拟经营类，每日备货出摊，前三天让玩家学会读天气和客群。第四至第七天，每局从十二种事件中抽取四种，每天公布一种，同一周不会重复。事件会增加或取消订单、改变顾客的冷热偏好，或临时调整备货上限。收摊可查看缺货和剩货，一周结束后可查看每日盈亏。玩家需读当天预报和事件，选择怎样备货完成目标。",cover:"tea.svg",url:"tea.html"},
+// {type:"levels",name:"关卡名",text:"路线和引导设计",cover:"levels/01/cover.jpg",video:"levels/01/demo.mp4"},
 ];
