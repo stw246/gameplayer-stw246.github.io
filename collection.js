@@ -30,7 +30,26 @@ function level(p){
   const v=add(box,'video')
   v.controls=true;v.playsInline=true;v.preload='metadata'
   if(p.cover)v.poster=p.cover
-  v.src=p.video
+  if(!p.parts)v.src=p.video
+  else{
+   v.hidden=true
+   const load=add(box,'button','播放白盒演示（约 80 MB）')
+   load.onclick=async()=>{
+    load.disabled=true
+    try{
+     const chunks=[]
+     for(let i=0;i<p.parts;i++){
+      load.textContent='加载视频 '+(i+1)+' / '+p.parts
+      const res=await fetch(p.video+'.'+i)
+      if(!res.ok)throw Error(res.status)
+      chunks.push(await res.blob())
+     }
+     v.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))
+     v.hidden=false;load.remove()
+     v.play().catch(()=>{})
+    }catch{load.disabled=false;load.textContent='加载失败，点击重试'}
+   }
+  }
   v.setAttribute('aria-label',p.name+' 白盒演示')
  }
  if(p.images?.length){
